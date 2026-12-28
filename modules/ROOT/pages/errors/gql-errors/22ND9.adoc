@@ -4,7 +4,8 @@
 error: data exception -  secret field not usable. The secret `{ <<secret>> }` field `{ <<secretField>> }` could not be used: the value is not valid UTF-8.
 
 == Explanation
-This error occurs when an external secret was retrieved successfully, but its content cannot be used for the requested field. It reports a content-shape or encoding problem, such as a binary value where text is required, or text that is not valid UTF-8.
+This error occurs when an external secret was retrieved successfully, but its content cannot be used for the requested field.
+It reports a content-shape or encoding problem, such as a binary value where text is required, or text that is not valid UTF-8.
 
 Unlike 22ND8, this status is client-visible because it does not reveal whether an external secret exists. It reports that an already-resolved value is incompatible with the field.
 

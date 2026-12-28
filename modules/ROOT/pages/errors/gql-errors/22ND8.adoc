@@ -4,7 +4,9 @@
 error: data exception - secret resolution failed. The secret `{ <<secret>> }` could not be resolved.
 
 == Explanation
-This error occurs when Neo4j cannot resolve a secret from the external secret provider. It is deliberately generic: it does not reveal whether an external secret exists, which provider was consulted, or why the provider failed. The detailed cause is available in the security log.
+This error occurs when Neo4j cannot resolve a secret from the external secret provider.
+It is deliberately generic: it does not reveal whether an external secret exists, which provider was consulted, or why the provider failed. 
+The detailed cause is available in the security log.
 
 Related status codes xref:errors/gql-errors/22ND6.adoc[22ND6], xref:errors/gql-errors/22ND9.adoc[22ND9], xref:errors/gql-errors/42NFF.adoc[42NFF], xref:errors/gql-errors/51N7D.adoc[51N7D], xref:errors/gql-errors/51N7E.adoc[51N7E].
 

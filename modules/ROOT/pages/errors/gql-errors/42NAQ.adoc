@@ -4,7 +4,8 @@
 error: syntax error or access rule violation - no such secret. A secret with the name `{ <<secret>> }` was not found. Verify that the spelling is correct.
 
 == Explanation
-This error occurs when a command refers to a Neo4j secret that does not exist. Secret names are case-sensitive.
+This error occurs when a command refers to a Neo4j secret that does not exist. 
+Secret names are case-sensitive.
 
 This is different from 22ND8: 42NAQ means the Neo4j secret definition itself was not found, while 22ND8 means the definition exists but one of its external references could not be resolved.
 

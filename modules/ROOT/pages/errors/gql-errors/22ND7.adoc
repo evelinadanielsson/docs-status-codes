@@ -1,10 +1,11 @@
 = 22ND7
 
 == Status description
-error: data exception - secret type mismatch. The secret `{ <<secret>> }` is of type `{ <<secretType>> }`. Expected a secret of type `{ <<secretType>> }`.
+error: data exception - secret type mismatch. The secret `{ <<secret>> }` is of type `{ <<secretType>> }`. Expected a secret of type `{ <<secretType>>2 }`.
 
 == Explanation
-This error occurs when a secret exists but its type is not the type required by the command or URI that uses it. Secret types are aws, gcp, azure, basic, and string.
+This error occurs when a secret exists, but its type is not the type required by the command or URI that uses it.
+Secret types are `AWS`, `GCP`, `AZURE`, `BASIC`, and `STRING`.
 
 Related status codes xref:errors/gql-errors/22N04.adoc[22N04], xref:errors/gql-errors/22ND8.adoc[22ND8].
 
@@ -20,7 +21,7 @@ Use a URI scheme that matches the secret type, or create a secret of the require
 * gs:// requires a gcp secret.
 * azb:// requires an azure secret.
 
-Use SHOW SECRETS to inspect the available secret names and types.
+Use `SHOW SECRETS` to inspect the available secret names and types.
 
 ifndef::backend-pdf[]
 [discrete.glossary]

@@ -4,7 +4,7 @@
 error: syntax error or access rule violation - secret already exists. A secret with the name `{ <<secret>> }` already exists.
 
 == Explanation
-This error occurs when CREATE SECRET tries to create a secret whose name is already in use. Secret names are case-sensitive.
+This error occurs when `CREATE SECRET` tries to create a secret with a name that is already in use. Secret names are case-sensitive.
 
 Related status code xref:errors/gql-errors/42NAQ.adoc[42NAQ].
 
