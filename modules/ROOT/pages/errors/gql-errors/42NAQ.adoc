@@ -4,21 +4,60 @@
 error: syntax error or access rule violation - no such secret. A secret with the name `{ <<secret>> }` was not found. Verify that the spelling is correct.
 
 == Explanation
-This error occurs when a command refers to a Neo4j secret that does not exist. 
+This error occurs when a command refers to a Neo4j secret that does not exist.
 Secret names are case-sensitive.
-
-This is different from 22ND8: 42NAQ means the Neo4j secret definition itself was not found, while 22ND8 means the definition exists but one of its external references could not be resolved.
-
-Related status code xref:errors/gql-errors/42NAR.adoc[42NAR].
 
 == Example scenarios
 
-* DROP SECRET missing without IF EXISTS.
-* LOAD CSV ... WITH SECRET missing AS row.
-* An alias or virtual graph configuration refers to a secret that has been dropped.
+=== Dropping a secret that does not exist
+
+[source,cypher]
+----
+DROP SECRET missing;
+----
+
+The query returns a chain of errors where GQLSTATUS 42NAQ is the cause of GQLSTATUS xref:errors/gql-errors/42001.adoc[42001]:
+
+.GQLSTATUS error chain
+[source, error]
+----
+42NAQ: syntax error or access rule violation - no such secret. A secret with the name `missing` was not found. Verify that the spelling is correct.
+  42001: syntax error or access rule violation - invalid syntax
+----
+
+Use `IF EXISTS` to avoid the error when the secret may not exist:
+
+[source,cypher]
+----
+DROP SECRET missing IF EXISTS;
+----
+
+=== Using a secret that does not exist
+
+[source,cypher]
+----
+LOAD CSV FROM 's3://my-bucket/artists.csv' WITH SECRET missing AS row
+RETURN row;
+----
+
+The query returns an error with GQLSTATUS 42NAQ and status description:
+
+.GQLSTATUS error
+[source, error]
+----
+42NAQ: syntax error or access rule violation - no such secret. A secret with the name `missing` was not found. Verify that the spelling is correct.
+----
 
 == Possible solutions
-Verify the spelling and case of the secret name with SHOW SECRETS. Create the secret if it should exist, or use DROP SECRET ... IF EXISTS where the absence of the secret is acceptable.
+
+Verify the spelling and case of the secret name with `SHOW SECRETS`:
+
+[source,cypher]
+----
+USE system SHOW SECRETS YIELD name;
+----
+
+Create the secret if it should exist, or use `DROP SECRET ... IF EXISTS` where the absence of the secret is acceptable.
 
 ifndef::backend-pdf[]
 [discrete.glossary]

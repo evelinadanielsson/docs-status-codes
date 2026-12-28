@@ -5,23 +5,115 @@ error: data exception - secret type mismatch. The secret `{ <<secret>> }` is of 
 
 == Explanation
 This error occurs when a secret exists, but its type is not the type required by the command or URI that uses it.
-Secret types are `AWS`, `GCP`, `AZURE`, `BASIC`, and `STRING`.
-
-Related status codes xref:errors/gql-errors/22N04.adoc[22N04], xref:errors/gql-errors/22ND8.adoc[22ND8].
+Secret types are `aws`, `gcp`, `azure`, `basic`, and `string`.
 
 == Example scenarios
 
-* An aws secret is used with a gs:// URI.
-* A gcp secret is used with an s3:// URI.
+=== Using an AWS secret with a GCS URI
+
+Create an AWS secret:
+
+[source,cypher]
+----
+CREATE SECRET awsSecret OF TYPE aws
+SET access_key_id FROM EXTERNAL SECRET 'access-key-id'
+SET secret_access_key FROM EXTERNAL SECRET 'secret-access-key';
+----
+
+Use it with a `gs://` URI:
+
+[source,cypher]
+----
+LOAD CSV FROM 'gs://my-bucket/artists.csv' WITH SECRET awsSecret AS row
+RETURN row;
+----
+
+The query returns an error with GQLSTATUS 22ND7 and status description:
+
+.GQLSTATUS error
+[source, error]
+----
+22ND7: data exception - secret type mismatch. The secret `awsSecret` is of type aws. Expected a secret of type gcp.
+----
+
+=== Using a GCP secret with an S3 URI
+
+Create a GCP secret:
+
+[source,cypher]
+----
+CREATE SECRET gcpSecret OF TYPE gcp
+SET project_id 'my-project'
+SET service_account_key FROM EXTERNAL SECRET 'service-account-key';
+----
+
+Use it with an `s3://` URI:
+
+[source,cypher]
+----
+LOAD CSV FROM 's3://my-bucket/artists.csv' WITH SECRET gcpSecret AS row
+RETURN row;
+----
+
+The query returns an error with GQLSTATUS 22ND7 and status description:
+
+.GQLSTATUS error
+[source, error]
+----
+22ND7: data exception - secret type mismatch. The secret `gcpSecret` is of type gcp. Expected a secret of type aws.
+----
+
+=== Using an AWS secret with an Azure Blob Storage URI
+
+Use the AWS secret from the first example with an `azb://` URI:
+
+[source,cypher]
+----
+LOAD CSV FROM 'azb://my-account/my-container/artists.csv' WITH SECRET awsSecret AS row
+RETURN row;
+----
+
+The query returns an error with GQLSTATUS 22ND7 and status description:
+
+.GQLSTATUS error
+[source, error]
+----
+22ND7: data exception - secret type mismatch. The secret `awsSecret` is of type aws. Expected a secret of type azure.
+----
 
 == Possible solutions
-Use a URI scheme that matches the secret type, or create a secret of the required type:
 
-* s3:// requires an aws secret.
-* gs:// requires a gcp secret.
-* azb:// requires an azure secret.
+Create a secret of the type required by the URI.
 
-Use `SHOW SECRETS` to inspect the available secret names and types.
+For the `gs://` URI in the first example, create a GCP secret:
+
+[source,cypher]
+----
+CREATE SECRET gcpSecret OF TYPE gcp
+SET project_id 'my-project'
+SET service_account_key FROM EXTERNAL SECRET 'service-account-key';
+----
+
+Then use it:
+
+[source,cypher]
+----
+LOAD CSV FROM 'gs://my-bucket/artists.csv' WITH SECRET gcpSecret AS row
+RETURN row;
+----
+
+The URI schemes and the secret types they require are:
+
+* `s3://` requires an `aws` secret.
+* `gs://` requires a `gcp` secret.
+* `azb://` requires an `azure` secret.
+
+Use `SHOW SECRETS` to inspect the available secret names and types:
+
+[source,cypher]
+----
+USE system SHOW SECRETS YIELD name, type;
+----
 
 ifndef::backend-pdf[]
 [discrete.glossary]
