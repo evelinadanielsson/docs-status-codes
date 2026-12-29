@@ -7,9 +7,7 @@ error: syntax error or access rule violation - secret already exists. A secret w
 This error occurs when `CREATE SECRET` tries to create a secret with a name that is already in use.
 Secret names are case-sensitive.
 
-== Example scenarios
-
-=== Creating a secret with an existing name
+== Example scenario
 
 Create a string secret:
 
@@ -19,7 +17,7 @@ CREATE SECRET duplicated OF TYPE string
 SET secret_string FROM EXTERNAL SECRET 'first-ref';
 ----
 
-Try to create another secret with the same name:
+Try creating another secret with the same name:
 
 [source,cypher]
 ----

@@ -8,9 +8,7 @@ This error occurs when Neo4j cannot resolve a secret from the external secret pr
 It is deliberately generic: it does not reveal whether an external secret exists, which provider was consulted, or why the provider failed.
 The detailed cause is available in the security log.
 
-== Example scenarios
-
-=== Referencing external secrets that do not exist
+== Example scenario
 
 Create an AWS secret whose fields reference external secrets that do not exist in the configured provider:
 
@@ -21,7 +19,7 @@ SET access_key_id FROM EXTERNAL SECRET 'missing-access-key-id'
 SET secret_access_key FROM EXTERNAL SECRET 'missing-secret-access-key';
 ----
 
-Use the secret:
+Try using the secret to load a CSV file from an S3 URI:
 
 [source,cypher]
 ----

@@ -756,7 +756,7 @@ Status description:: error: data exception - wrong property for vector search wi
 
 === xref:errors/gql-errors/22ND7.adoc[22ND7]
 
-Status description:: error: data exception - secret type mismatch. The secret `{ <<secret>> }` is of type `{ <<secretType>> }`. Expected a secret of type `{ <<secretType>>2 }`.
+Status description:: error: data exception - secret type mismatch. The secret `{ <<secret>> }` is of type `{ <<secretType>>1}`. Expected a secret of type `{ <<secretType>>2 }`.
 
 === xref:errors/gql-errors/22ND8.adoc[22ND8]
 

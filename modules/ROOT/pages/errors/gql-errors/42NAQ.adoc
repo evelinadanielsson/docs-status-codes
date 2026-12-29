@@ -11,6 +11,8 @@ Secret names are case-sensitive.
 
 === Dropping a secret that does not exist
 
+Try dropping a secret that does not exist:
+
 [source,cypher]
 ----
 DROP SECRET missing;
@@ -34,6 +36,8 @@ DROP SECRET missing IF EXISTS;
 
 === Using a secret that does not exist
 
+Try using a secret that does not exist:
+
 [source,cypher]
 ----
 LOAD CSV FROM 's3://my-bucket/artists.csv' WITH SECRET missing AS row
@@ -48,8 +52,6 @@ The query returns an error with GQLSTATUS 42NAQ and status description:
 42NAQ: syntax error or access rule violation - no such secret. A secret with the name `missing` was not found. Verify that the spelling is correct.
 ----
 
-== Possible solutions
-
 Verify the spelling and case of the secret name with `SHOW SECRETS`:
 
 [source,cypher]
@@ -57,7 +59,7 @@ Verify the spelling and case of the secret name with `SHOW SECRETS`:
 USE system SHOW SECRETS YIELD name;
 ----
 
-Create the secret if it should exist, or use `DROP SECRET ... IF EXISTS` where the absence of the secret is acceptable.
+Create the secret if it should exist.
 
 ifndef::backend-pdf[]
 [discrete.glossary]

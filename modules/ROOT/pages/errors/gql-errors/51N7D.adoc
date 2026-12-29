@@ -9,9 +9,9 @@ This could be due to a misconfiguration of the secret provider, network issues, 
 
 == Example scenario
 
-The following example assumes that the `AWS` provider is enabled but cannot be reached, for example because a firewall blocks outbound connections to AWS.
+The following example assumes that the `AWS` provider is enabled but cannot be reached, for example, because a firewall blocks outbound connections to AWS.
 
-List the secrets of the `AWS` provider:
+Try listing the secrets of the `AWS` provider:
 
 [source,cypher]
 ----

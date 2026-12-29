@@ -11,7 +11,7 @@ The provider must be configured in the _neo4j.conf_ file and Neo4j restarted bef
 
 The following example assumes that `dbms.secrets_manager.providers` lists `GCP` but not `AWS`.
 
-List the secrets of the `AWS` provider:
+Try listing the secrets of the `AWS` provider:
 
 [source,cypher]
 ----

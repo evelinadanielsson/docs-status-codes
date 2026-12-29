@@ -9,9 +9,7 @@ Neo4j cannot resolve, list, or store any external secret until at least one prov
 
 == Example scenario
 
-The following example assumes that `dbms.secrets_manager.enabled=true` and that `dbms.secrets_manager.providers` is empty.
-
-List secrets:
+Try listing all secrets with the secrets manager enabled (`dbms.secrets_manager.enabled=true`) but no providers configured (`dbms.secrets_manager.providers=`):
 
 [source,cypher]
 ----

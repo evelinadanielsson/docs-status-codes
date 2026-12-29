@@ -1,7 +1,7 @@
 = 22ND7
 
 == Status description
-error: data exception - secret type mismatch. The secret `{ <<secret>> }` is of type `{ <<secretType>> }`. Expected a secret of type `{ <<secretType>>2 }`.
+error: data exception - secret type mismatch. The secret `{ <<secret>> }` is of type `{ <<secretType>>1}`. Expected a secret of type `{ <<secretType>>2 }`.
 
 == Explanation
 This error occurs when a secret exists, but its type is not the type required by the command or URI that uses it.
@@ -9,7 +9,7 @@ Secret types are `aws`, `gcp`, `azure`, `basic`, and `string`.
 
 == Example scenarios
 
-=== Using an AWS secret with a GCS URI
+=== Using an AWS secret with a Google Cloud Storage URI
 
 Create an AWS secret:
 
@@ -20,7 +20,7 @@ SET access_key_id FROM EXTERNAL SECRET 'access-key-id'
 SET secret_access_key FROM EXTERNAL SECRET 'secret-access-key';
 ----
 
-Use it with a `gs://` URI:
+Try using the AWS secret with a `gs://` URI:
 
 [source,cypher]
 ----
@@ -36,7 +36,7 @@ The query returns an error with GQLSTATUS 22ND7 and status description:
 22ND7: data exception - secret type mismatch. The secret `awsSecret` is of type aws. Expected a secret of type gcp.
 ----
 
-=== Using a GCP secret with an S3 URI
+=== Using a GCP secret with an Amazon cloud storage URI
 
 Create a GCP secret:
 
@@ -47,7 +47,7 @@ SET project_id 'my-project'
 SET service_account_key FROM EXTERNAL SECRET 'service-account-key';
 ----
 
-Use it with an `s3://` URI:
+Try using the GCP secret with an `s3://` URI:
 
 [source,cypher]
 ----
@@ -65,7 +65,7 @@ The query returns an error with GQLSTATUS 22ND7 and status description:
 
 === Using an AWS secret with an Azure Blob Storage URI
 
-Use the AWS secret from the first example with an `azb://` URI:
+Try using the AWS secret from the first example with an `azb://` URI:
 
 [source,cypher]
 ----
@@ -85,7 +85,7 @@ The query returns an error with GQLSTATUS 22ND7 and status description:
 
 Create a secret of the type required by the URI.
 
-For the `gs://` URI in the first example, create a GCP secret:
+For example, for the `gs://` URI in the first example, create a GCP secret:
 
 [source,cypher]
 ----
@@ -94,7 +94,7 @@ SET project_id 'my-project'
 SET service_account_key FROM EXTERNAL SECRET 'service-account-key';
 ----
 
-Then use it:
+Then use it with the `gs://` URI:
 
 [source,cypher]
 ----
